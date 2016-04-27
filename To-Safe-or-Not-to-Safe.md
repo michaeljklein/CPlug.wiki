@@ -1,4 +1,4 @@
-At the time of this writing, I am preparing a commit that will add the following:
+At the time of this writing, I just pushed a commit that adds the following:
 * A possibly unsafe `isUndefined` function, to check if a value is `Prelude.undefined`
 * `Resolvable` and `Compilable` classes that utilize `isUndefined`
 
@@ -46,11 +46,13 @@ Cons:
 * Could be _slightly_ slower, but should be optimized away as it's all known at compile time
 * Uses `makeStableName`, which is experimental
 * Uses `unsafePerformIO` with `makeStableName`
+* A single `isUndefined` check takes about four times as long (still only ~32.16 ns, on my computer)
 
 With `Fix`:
 Pros:
 * Type safer
 * `IO` safer
+* A bit faster (comparable with overhead of applying `id`)
 Cons:
 * Much more of a pain to use
 * Library user will likely never need to type `Unfixed` and so **every** argument to a `Compilable` function will have to be annotated
